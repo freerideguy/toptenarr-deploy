@@ -47,7 +47,7 @@ Then open `http://<host-ip>:7474` and log in with Plex.
 
 ## Links
 - Website: https://toptenarr.com
-- Image: https://github.com/freerideguy/toptenarr/pkgs/container/toptenarr
+- Image: https://ghcr.io/freerideguy/toptenarr
 - Support / issues: https://github.com/freerideguy/toptenarr-deploy/issues
 
 ## License
