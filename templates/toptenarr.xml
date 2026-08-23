@@ -2,7 +2,7 @@
 <Container version="2">
   <Name>TopTenarr</Name>
   <Repository>ghcr.io/freerideguy/toptenarr:latest</Repository>
-  <Registry>https://github.com/freerideguy/toptenarr/pkgs/container/toptenarr</Registry>
+  <Registry>https://ghcr.io/freerideguy/toptenarr</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/freerideguy/toptenarr-deploy/issues</Support>
