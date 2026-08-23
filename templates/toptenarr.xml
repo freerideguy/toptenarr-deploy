@@ -10,7 +10,7 @@
   <Overview>Scrapes public streaming Top 10 lists and syncs them as Plex Collections, pinned to your Plex home. Netflix is free; Pro unlocks Disney+, Max, Prime Video, Hulu, Apple TV+, Paramount+ and Peacock. Optional Radarr/Sonarr auto-request for missing titles.</Overview>
   <Category>MediaApp:Video MediaServer:Video</Category>
   <WebUI>http://[IP]:[PORT:7474]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/freerideguy/toptenarr-deploy/main/unraid/toptenarr.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/freerideguy/toptenarr-deploy/main/templates/toptenarr.xml</TemplateURL>
   <Icon>https://toptenarr.com/icon.png</Icon>
   <ExtraParams/>
   <DonateText>Support TopTenarr</DonateText>

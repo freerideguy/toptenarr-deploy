@@ -14,7 +14,7 @@ The app ships as a single Docker container. **Every platform runs the same publi
 ## Install
 
 ### Unraid
-Search **TopTenarr** in **Community Applications** and click Install. (Template: `unraid/toptenarr.xml`.)
+Search **TopTenarr** in **Community Applications** and click Install. (Template: `templates/toptenarr.xml`.)
 
 ### Docker Compose — Linux / Synology / QNAP / TrueNAS / Portainer / Proxmox
 ```bash
