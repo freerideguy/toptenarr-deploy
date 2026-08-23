@@ -1,0 +1,20 @@
+# TopTenarr — universal Docker deployment
+# Works on any Docker host: Linux, Synology, QNAP, TrueNAS, Portainer, Proxmox, etc.
+# (Unraid users: install via Community Applications instead — see unraid/toptenarr.xml)
+#
+#   docker compose up -d
+#
+# Then open http://<host-ip>:7474 and log in with Plex.
+
+services:
+  toptenarr:
+    image: ghcr.io/freerideguy/toptenarr:latest
+    container_name: toptenarr
+    ports:
+      - "7474:7474"
+    volumes:
+      - ./config:/app/config          # database, encryption key, config (persist this)
+    environment:
+      # Optional — TopTenarr Pro license key. Netflix works free without it.
+      - LICENSE_KEY=
+    restart: unless-stopped

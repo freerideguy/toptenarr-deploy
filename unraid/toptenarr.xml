@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>TopTenarr</Name>
+  <Repository>ghcr.io/freerideguy/toptenarr:latest</Repository>
+  <Registry>https://github.com/freerideguy/toptenarr/pkgs/container/toptenarr</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/freerideguy/toptenarr-deploy/issues</Support>
+  <Project>https://toptenarr.com</Project>
+  <Overview>Scrapes public streaming Top 10 lists and syncs them as Plex Collections, pinned to your Plex home. Netflix is free; Pro unlocks Disney+, Max, Prime Video, Hulu, Apple TV+, Paramount+ and Peacock. Optional Radarr/Sonarr auto-request for missing titles.</Overview>
+  <Category>MediaApp:Video MediaServer:Video</Category>
+  <WebUI>http://[IP]:[PORT:7474]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/freerideguy/toptenarr-deploy/main/unraid/toptenarr.xml</TemplateURL>
+  <Icon>https://toptenarr.com/icon.png</Icon>
+  <ExtraParams/>
+  <DonateText>Support TopTenarr</DonateText>
+  <DonateLink>https://toptenarr.com</DonateLink>
+  <Config Name="WebUI Port" Target="7474" Default="7474" Mode="tcp" Description="Web interface port" Type="Port" Display="always" Required="true" Mask="false">7474</Config>
+  <Config Name="Config Storage" Target="/app/config" Default="/mnt/user/appdata/toptenarr" Mode="rw" Description="Database, encryption key, and config" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/toptenarr</Config>
+  <Config Name="License Key (Pro)" Target="LICENSE_KEY" Default="" Description="Optional. Your TopTenarr Pro license key (unlocks all services; Netflix works free without it)." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+</Container>
