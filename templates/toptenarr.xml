@@ -4,18 +4,41 @@
   <Repository>ghcr.io/freerideguy/toptenarr:latest</Repository>
   <Registry>https://ghcr.io/freerideguy/toptenarr</Registry>
   <Network>bridge</Network>
+  <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/freerideguy/toptenarr-deploy/issues</Support>
   <Project>https://toptenarr.com</Project>
-  <Overview>Scrapes public streaming Top 10 lists and syncs them as Plex Collections, pinned to your Plex home. Netflix is free; Pro unlocks Disney+, Max, Prime Video, Hulu, Apple TV+, Paramount+ and Peacock. Optional Radarr/Sonarr auto-request for missing titles.</Overview>
-  <Category>MediaApp:Video MediaServer:Video</Category>
+  <Overview>Scrapes public streaming Top 10 lists and syncs them as Plex Collections, pinned to your Plex home. Netflix is free; Pro unlocks Disney+, Max, Prime Video, Hulu, Apple TV+, Paramount+ and Peacock. Optional Radarr/Sonarr auto-request for missing titles.&#13;
+&#13;
+SETUP — nothing else is required in this template. Install, open the WebUI, then:&#13;
+1. Sign in with Plex (PIN-based, no password typed here). The FIRST Plex account to sign in becomes the permanent owner of this instance, so do this before exposing the port.&#13;
+2. Pick your Plex server and libraries.&#13;
+3. Toggle the services you want (Movies and Shows toggle independently).&#13;
+4. Optional: add Radarr/Sonarr under Settings to auto-request missing titles. Enter those there, NOT here — the app stores API keys encrypted, a template variable would sit in plain text on your flash drive.&#13;
+5. Set your sync schedule. Make sure TZ below is correct or your schedule will run in UTC.</Overview>
+  <Category>MediaApp:Video Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:7474]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/freerideguy/toptenarr-deploy/main/templates/toptenarr.xml</TemplateURL>
   <Icon>https://toptenarr.com/icon.png</Icon>
+  <Screenshot>https://toptenarr.com/screenshot.png</Screenshot>
+  <ExtraSearchTerms>plex top10 top 10 netflix disney max hulu prime paramount peacock collections radarr sonarr</ExtraSearchTerms>
+  <Beta>False</Beta>
+  <Requires/>
   <ExtraParams/>
   <DonateText>Support TopTenarr</DonateText>
   <DonateLink>https://toptenarr.com</DonateLink>
-  <Config Name="WebUI Port" Target="7474" Default="7474" Mode="tcp" Description="Web interface port" Type="Port" Display="always" Required="true" Mask="false">7474</Config>
-  <Config Name="Config Storage" Target="/app/config" Default="/mnt/user/appdata/toptenarr" Mode="rw" Description="Database, encryption key, and config" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/toptenarr</Config>
-  <Config Name="License Key (Pro)" Target="LICENSE_KEY" Default="" Description="Optional. Your TopTenarr Pro license key (unlocks all services; Netflix works free without it)." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Changes>
+### 1.0.3
+- Initial public release.
+- Netflix free forever; Pro unlocks Disney+, Max, Prime Video, Hulu, Apple TV+, Paramount+, Peacock.
+- Runs as PUID/PGID (defaults to nobody:users) instead of root, so appdata is no longer root-owned.
+- TZ is now settable, so sync schedules run at your local time instead of UTC.
+  </Changes>
+  <Config Name="WebUI Port" Target="7474" Default="7474" Mode="tcp" Description="EXAMPLE: 7474&#13;The port you will browse to. Only change it if something else on your server already uses 7474." Type="Port" Display="always" Required="true" Mask="false">7474</Config>
+  <Config Name="Config Storage" Target="/app/config" Default="/mnt/user/appdata/toptenarr" Mode="rw" Description="EXAMPLE: /mnt/user/appdata/toptenarr&#13;Where the database, encryption key and cover art are kept. The default is correct for almost everyone — leave it. Back this folder up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/toptenarr</Config>
+  <Config Name="TZ" Target="TZ" Default="America/Los_Angeles" Description="EXAMPLE: America/Los_Angeles&#13;Your timezone. Already filled in for US Pacific — change it only if you are elsewhere. Other examples: America/Denver, America/Chicago, America/New_York, Europe/London, Australia/Sydney. Without this the container runs on UTC and your sync will fire at the wrong hour." Type="Variable" Display="always" Required="true" Mask="false">America/Los_Angeles</Config>
+  <Config Name="License Key (Pro)" Target="LICENSE_KEY" Default="" Description="EXAMPLE: EUyDPKSE8QY4J0kLC4041deun928AliE&#13;Optional. Leave BLANK unless you bought Pro — Netflix works free without it. You can also paste this later in the app under Settings, which is easier." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Description="EXAMPLE: 99&#13;User ID the app runs as. 99 is Unraid's &quot;nobody&quot; and is correct — do not change this unless you know exactly why." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Description="EXAMPLE: 100&#13;Group ID the app runs as. 100 is Unraid's &quot;users&quot; and is correct — do not change this unless you know exactly why." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="022" Description="EXAMPLE: 022&#13;Permissions mask for files the app writes. 022 is correct — leave it alone." Type="Variable" Display="advanced" Required="false" Mask="false">022</Config>
 </Container>
