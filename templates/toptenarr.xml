@@ -28,6 +28,11 @@ SETUP — nothing else is required in this template. Install, open the WebUI, th
   <DonateText>Support TopTenarr</DonateText>
   <DonateLink>https://toptenarr.com</DonateLink>
   <Changes>
+### 1.0.4
+- One key, one server: a license now binds to the first install that uses it, so a
+  key posted publicly is useless to whoever picks it up. Moving servers is a support
+  reset, not a re-purchase.
+
 ### 1.0.3
 - Initial public release.
 - Netflix free forever; Pro unlocks Disney+, Max, Prime Video, Hulu, Apple TV+, Paramount+, Peacock.
