@@ -28,6 +28,16 @@ SETUP — nothing else is required in this template. Install, open the WebUI, th
   <DonateText>Support TopTenarr</DonateText>
   <DonateLink>https://toptenarr.com</DonateLink>
   <Changes>
+### 1.0.10
+- Fixes duplicate collections. Tapping Sync more than once started overlapping sync
+  passes, and two of them could each create the same collection — so a service you had
+  just enabled ended up with two copies. Sync is now single-flight and the button
+  disables while a sync is running.
+- Also fixes a longer-standing case: with two libraries of the same type (Movies +
+  Movies 4K, TV Shows + Anime) a copy could be stranded in the other library and never
+  cleaned up.
+- Existing duplicates are removed automatically on your next sync — nothing to do by hand.
+
 ### 1.0.4
 - One key, one server: a license now binds to the first install that uses it, so a
   key posted publicly is useless to whoever picks it up. Moving servers is a support
