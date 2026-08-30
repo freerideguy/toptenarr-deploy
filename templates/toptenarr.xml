@@ -28,6 +28,12 @@ SETUP — nothing else is required in this template. Install, open the WebUI, th
   <DonateText>Support TopTenarr</DonateText>
   <DonateLink>https://toptenarr.com</DonateLink>
   <Changes>
+### 1.0.12
+- Fixes the "Get a license" flow. On self-hosted installs an old "Request access"
+  button could send an email to support instead of showing the buy QR code, so a
+  purchase turned into a support message. The button now takes you straight to the
+  license QR — scan it, buy on your phone, and the key is emailed to you automatically.
+
 ### 1.0.10
 - Fixes duplicate collections. Tapping Sync more than once started overlapping sync
   passes, and two of them could each create the same collection — so a service you had
