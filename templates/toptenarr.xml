@@ -28,6 +28,14 @@ SETUP — nothing else is required in this template. Install, open the WebUI, th
   <DonateText>Support TopTenarr</DonateText>
   <DonateLink>https://toptenarr.com</DonateLink>
   <Changes>
+### 1.0.13
+- Fixes Netflix Top 10 collections that stopped updating in late August. Netflix
+  quietly stopped publishing the public Top 10 file that TopTenarr reads — their
+  last update was the week of 23 Aug and there was no announcement. Netflix now
+  comes from an independent source that does not depend on that file, so the
+  charts keep moving even when Netflix goes quiet. Every other service was
+  unaffected. Update and your next sync picks it up — nothing to configure.
+
 ### 1.0.12
 - Fixes the "Get a license" flow. On self-hosted installs an old "Request access"
   button could send an email to support instead of showing the buy QR code, so a
