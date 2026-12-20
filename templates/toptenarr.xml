@@ -19,8 +19,8 @@ SETUP — nothing else is required in this template. Install, open the WebUI, th
   <Category>MediaApp:Video Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:7474]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/freerideguy/toptenarr-deploy/main/templates/toptenarr.xml</TemplateURL>
-  <Icon>https://toptenarr.com/icon.png</Icon>
-  <Screenshot>https://toptenarr.com/screenshot.png</Screenshot>
+  <Icon>https://raw.githubusercontent.com/freerideguy/toptenarr-deploy/main/images/shared-icon-icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/freerideguy/toptenarr-deploy/main/images/toptenarr-screenshot.png</Screenshot>
   <ExtraSearchTerms>plex top10 top 10 netflix disney max hulu prime paramount peacock collections radarr sonarr</ExtraSearchTerms>
   <Beta>False</Beta>
   <Requires/>
